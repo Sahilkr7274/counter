@@ -1,20 +1,23 @@
-import { useContext } from "react";
-import CountContext from "./context/Context";
-import "./App.css";
+import { Provider } from 'react-redux';
+import { store } from './store/store';
+import { AuthProvider } from './context/Context';
+import LoginForm from './components/LoginForm';
+import ProductList from './components/ProductList';
+import Cart from './components/Cart';
+import './App.css';
 
 function App() {
-  const { count, increment, decrement, reset } = useContext(CountContext);
-
   return (
-    <div className="counter-container">
-      <h1>Counter</h1>
-      <p>Count: {count}</p>
-      <div className="button-group">
-        <button onClick={increment}>Increment</button>
-        <button onClick={decrement}>Decrement</button>
-        <button onClick={reset}>Reset</button>
-      </div>
-    </div>
+    <Provider store={store}>
+      <AuthProvider>
+        <div className="App">
+          <h1>State Management Demo</h1>
+          <LoginForm />
+          <ProductList />
+          <Cart />
+        </div>
+      </AuthProvider>
+    </Provider>
   );
 }
 

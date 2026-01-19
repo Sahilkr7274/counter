@@ -1,19 +1,47 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useContext } from "react";
 
-const CountContext = createContext();
+const AuthContext = createContext();
 
-export function CountProvider({ children }) {
-  const [count, setCount] = useState(0);
+export function AuthProvider({ children }) {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
+  const [userRole, setUserRole] = useState("user");
+  const [token, setToken] = useState("");
 
-  const increment = () => setCount(count + 1);
-  const decrement = () => setCount(count - 1);
-  const reset = () => setCount(0);
+  const login = (name, role = "user", authToken = "mock-token") => {
+    setIsLoggedIn(true);
+    setUserName(name);
+    setUserRole(role);
+    setToken(authToken);
+  };
+
+  const logout = () => {
+    setIsLoggedIn(false);
+    setUserName("");
+    setUserRole("user");
+    setToken("");
+  };
 
   return (
-    <CountContext.Provider value={{ count, increment, decrement, reset }}>
+    <AuthContext.Provider value={{ 
+      isLoggedIn, 
+      userName, 
+      userRole, 
+      token, 
+      login, 
+      logout 
+    }}>
       {children}
-    </CountContext.Provider>
+    </AuthContext.Provider>
   );
 }
 
-export default CountContext;
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within AuthProvider');
+  }
+  return context;
+};
+
+export default AuthContext;
